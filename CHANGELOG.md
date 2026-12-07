@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables du projet sont consignées ici. Le projet suit [SemVer](https://semver.org/lang/fr/).
 
+## 1.2.5 — 2026-12-07 · « La doc compte juste »
+
+- **Documentation** : le site de documentation (`docs/index.html`) annonçait encore 465 tests ; il affiche désormais les 470 tests de la suite, comme le README depuis la 1.2.4.
+- **Versionnage** : `SCRIPT_VERSION` passe de 1.2.4 à 1.2.5.
+
 ## 1.2.4 — 2026-12-07 · « Les bots bloqués ne font plus boucler Apache »
 
 - **Correctif — boucle de redirections internes (AH00124)** : la règle de blocage des mauvais user-agents (`RewriteRule .* - [F,L]`) s'appliquait aussi à la redirection interne vers `ErrorDocument 403 /errorpages/error.php`. Chaque bot bloqué provoquait donc dix redirections internes, une erreur `AH00124` dans le journal et une réponse journalisée en 500 au lieu de 403. Les templates `vhost-https.conf.template` et `vhost-wildcard.conf.template` exemptent désormais `/errorpages/` (`RewriteCond %{REQUEST_URI} !^/errorpages/`) : les bots reçoivent toujours une 403, servie par la page d'erreur.
