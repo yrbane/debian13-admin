@@ -2,6 +2,13 @@
 
 Toutes les évolutions notables du projet sont consignées ici. Le projet suit [SemVer](https://semver.org/lang/fr/).
 
+## 1.2.6 — 2026-12-07 · « Pas de fausse alerte sur commande »
+
+- **Correctif — notification déclenchable à la demande** : un accès direct à `/errorpages/error.php?code=500` suffisait à envoyer un mail « erreur 500 » à l'administrateur. La page d'erreur (`error-page-webgl.php`) ne notifie plus que les vraies erreurs Apache, reconnues à la présence de `REDIRECT_STATUS`. Le paramètre `?code=` reste utilisable pour afficher la page (il sert à `lib/optimize.sh`).
+- **Tests** : un test de plus dans `tests/templates.bats` (471 tests au total).
+- **Mise à jour d'un serveur existant** : redéployer `templates/error-page-webgl.php` vers `/var/www/errorpages/error.php`.
+- **Versionnage** : `SCRIPT_VERSION` passe de 1.2.5 à 1.2.6.
+
 ## 1.2.5 — 2026-12-07 · « La doc compte juste »
 
 - **Documentation** : le site de documentation (`docs/index.html`) annonçait encore 465 tests ; il affiche désormais les 470 tests de la suite, comme le README depuis la 1.2.4.

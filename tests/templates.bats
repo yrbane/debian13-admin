@@ -52,3 +52,11 @@ line_before_bad_bot_cond() {
   [[ "$output" == *'?? 404'* ]]
   [[ "$output" != *'?? 500'* ]]
 }
+
+# Un accès direct avec ?code=5xx ne doit pas notifier l'administrateur : seule
+# une vraie erreur Apache (REDIRECT_STATUS présent) déclenche l'envoi.
+
+@test "templates: error-page-webgl ne notifie que les vraies erreurs Apache" {
+  run grep -B1 -F 'send_error_notification($error_code);' "${TEMPLATES_DIR}/error-page-webgl.php"
+  [[ "$output" == *"isset(\$_SERVER['REDIRECT_STATUS'])"* ]]
+}

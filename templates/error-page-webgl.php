@@ -71,8 +71,9 @@ $color_class = $is_5xx ? 'is-5xx' : 'is-4xx';
 // Set proper HTTP response code
 http_response_code($error_code);
 
-// Send notification for 5xx errors
-if ($is_5xx) {
+// Notification des erreurs 5xx — uniquement pour une vraie erreur Apache
+// (REDIRECT_STATUS présent), jamais pour un accès direct avec ?code=5xx
+if ($is_5xx && isset($_SERVER['REDIRECT_STATUS'])) {
     send_error_notification($error_code);
 }
 
