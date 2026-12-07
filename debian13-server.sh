@@ -53,7 +53,7 @@ set -Eeuo pipefail
 # SCRIPT_DIR est résolu dynamiquement pour supporter l'exécution depuis n'importe où.
 # Le fallback /root/scripts couvre le cas où le script est sourcé interactivement.
 SCRIPT_NAME="debian13-server"
-SCRIPT_VERSION="1.2.6"
+SCRIPT_VERSION="1.3.0"
 if [[ -n "${BASH_SOURCE[0]:-}" && "${BASH_SOURCE[0]}" != "bash" ]]; then
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 else

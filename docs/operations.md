@@ -442,3 +442,24 @@ correction. `--domain-add` gere ce retrait automatiquement (etape 8b).
 WebSec doit ecouter en **dual-stack** : `ss -tlnp | grep ':443'` doit montrer
 `*:443` (et non `0.0.0.0:443`). Les domaines publiant des `AAAA`, un WebSec
 lie a l'IPv4 seule ferait echouer les connexions IPv6.
+
+### Les journaux ne remontent qu'a quelques jours
+
+journald gere seul sa retention : `SystemMaxUse=2G` pour le journal systeme
+(`/etc/systemd/journald.conf.d/size-limit.conf`), sans purge par cron. WebSec,
+tres bavard (une ligne par requete bloquee), ecrit dans un **journal dedie**
+(namespace `websec`, quota `2G` dans `/etc/systemd/journald@websec.conf`) pour
+ne pas evincer les logs ssh et fail2ban.
+
+```bash
+# Logs WebSec (journal dedie)
+journalctl --namespace=websec -u websec -f
+# Journal systeme + WebSec entrelaces
+journalctl --namespace=+websec -u fail2ban -u websec --since "-1 hour"
+# Occupation de chaque journal
+journalctl --disk-usage; journalctl --namespace=websec --disk-usage
+```
+
+Sur un serveur installe avant la 1.3.0, l'etape `websec_journal` s'applique au
+prochain lancement du script (WebSec est redemarre une fois). Le quota systeme
+et le cron `/etc/cron.daily/00-cleanup-caches` sont a redeployer a la main.

@@ -798,11 +798,12 @@ EOF
 
   sed -ri 's|^#?Storage=.*|Storage=persistent|' /etc/systemd/journald.conf
 
-  # Limites journald (éviter remplissage disque)
+  # Limites journald (éviter remplissage disque). C'est le seul garde-fou de
+  # taille : aucune purge par cron ne doit venir le court-circuiter.
   mkdir -p /etc/systemd/journald.conf.d
-  cat > /etc/systemd/journald.conf.d/size-limit.conf <<'EOF'
+  cat > /etc/systemd/journald.conf.d/size-limit.conf <<EOF
 [Journal]
-SystemMaxUse=500M
+SystemMaxUse=${JOURNALD_SYSTEM_MAX_USE}
 SystemKeepFree=1G
 SystemMaxFileSize=50M
 Compress=yes

@@ -21,6 +21,10 @@ readonly NVM_VERSION="v0.40.1"
 readonly DKIM_KEY_BITS=2048
 readonly CONFIG_VERSION=2
 
+# Rétention des journaux (journald gère seul ces quotas, sans purge par cron)
+readonly JOURNALD_SYSTEM_MAX_USE="2G"   # journal système
+readonly WEBSEC_JOURNAL_MAX_USE="2G"    # journal dédié à WebSec (namespace)
+
 # needrestart : mode de redémarrage automatique
 # 'a' = automatique (pas de prompt), 'i' = interactif, 'l' = list only
 readonly NEEDRESTART_MODE="a"

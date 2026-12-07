@@ -357,6 +357,35 @@ CRONEOF
   else
     log "websec_geoip (deja fait)"
   fi
+
+  # Journal dédié : WebSec journalise chaque requête bloquée. Dans le journal
+  # système, une vague de scans évinçait en quelques jours les logs ssh et
+  # fail2ban. LogNamespace l'isole dans son propre journal, avec son quota.
+  # Lecture : journalctl --namespace=websec -u websec
+  if step_needed "websec_journal"; then
+    section "Journal dédié WebSec (namespace journald)"
+
+    cat > /etc/systemd/journald@websec.conf <<EOF
+[Journal]
+Storage=persistent
+SystemMaxUse=${WEBSEC_JOURNAL_MAX_USE}
+SystemMaxFileSize=50M
+Compress=yes
+EOF
+
+    install -d -m 0755 /etc/systemd/system/websec.service.d
+    cat > /etc/systemd/system/websec.service.d/journal.conf <<'JOURNALEOF'
+[Service]
+LogNamespace=websec
+JOURNALEOF
+    systemctl daemon-reload
+    # LogNamespace n'est pris en compte qu'au redémarrage du service
+    systemctl try-restart websec || log "WARN: redémarrage WebSec échoué, à relancer manuellement"
+
+    mark_done "websec_journal"
+  else
+    log "websec_journal (deja fait)"
+  fi
 fi
 
 # ---------------------------------- 4) Fail2ban ---------------------------------------

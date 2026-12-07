@@ -2,6 +2,16 @@
 
 Toutes les évolutions notables du projet sont consignées ici. Le projet suit [SemVer](https://semver.org/lang/fr/).
 
+## 1.3.0 — 2026-12-07 · « Des journaux qui ont de la mémoire »
+
+- **Correctif — historique limité à ~3 jours** : le cron quotidien `00-cleanup-caches` purgeait le journal à 200 Mo (`journalctl --vacuum-size=200M`), plus strictement que le quota journald (`SystemMaxUse=500M`), qui n'avait donc aucun effet. Avec WebSec qui remplit 80 % du journal, tous les services (ssh, fail2ban, apache…) ne gardaient qu'environ trois jours d'historique. La purge est supprimée : journald applique seul son quota.
+- **Quota du journal système porté à 2 Go** (`SystemMaxUse`, constante `JOURNALD_SYSTEM_MAX_USE`).
+- **Nouveau — journal dédié à WebSec** : nouvelle étape `websec_journal` qui place le service dans un namespace journald (`LogNamespace=websec`, drop-in `websec.service.d/journal.conf`) avec son propre quota de 2 Go (`/etc/systemd/journald@websec.conf`, constante `WEBSEC_JOURNAL_MAX_USE`). Une vague de scans ne peut plus évincer les logs ssh et fail2ban.
+- **Changement de commande** : les logs WebSec se lisent désormais avec `journalctl --namespace=websec -u websec` ; `journalctl -u websec` seul ne montre plus que l'historique antérieur à la bascule. Le tableau de bord (`get_alerts_json`) lit les deux journaux (`--namespace=+websec`).
+- **Mise à jour d'un serveur existant** : l'étape `websec_journal` s'applique au prochain lancement du script et redémarre WebSec une fois. Le quota système (`journald.conf.d/size-limit.conf`) et le cron `/etc/cron.daily/00-cleanup-caches` sont à redéployer à la main, leurs étapes étant déjà marquées faites.
+- **Tests** : nouveau fichier `tests/journald.bats` (6 tests, 477 au total). **Documentation** : section de dépannage dans `docs/operations.md`.
+- **Versionnage** : `SCRIPT_VERSION` passe de 1.2.6 à 1.3.0.
+
 ## 1.2.6 — 2026-12-07 · « Pas de fausse alerte sur commande »
 
 - **Correctif — notification déclenchable à la demande** : un accès direct à `/errorpages/error.php?code=500` suffisait à envoyer un mail « erreur 500 » à l'administrateur. La page d'erreur (`error-page-webgl.php`) ne notifie plus que les vraies erreurs Apache, reconnues à la présence de `REDIRECT_STATUS`. Le paramètre `?code=` reste utilisable pour afficher la page (il sert à `lib/optimize.sh`).

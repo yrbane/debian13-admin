@@ -1059,7 +1059,7 @@ get_network_json() {
 get_alerts_json() {
   local alerts_json=""
   local lines
-  lines=$(journalctl -u fail2ban -u websec --since "-1 hour" --no-pager -q -o short 2>/dev/null | tail -5)
+  lines=$(journalctl --namespace=+websec -u fail2ban -u websec --since "-1 hour" --no-pager -q -o short 2>/dev/null | tail -5)
   while IFS= read -r line; do
     [[ -z "$line" ]] && continue
     local ts msg atype

@@ -53,10 +53,7 @@ for dir in /home/*/.cargo/registry/cache /root/.cargo/registry/cache; do
     fi
 done
 
-# journald : tronque les logs > 200M
-if command -v journalctl >/dev/null 2>&1; then
-    journalctl --vacuum-size=200M --quiet 2>/dev/null || true
-    log "journald: vacuum à 200M"
-fi
+# journald n'est pas purgé ici : il applique lui-même son quota (SystemMaxUse).
+# Une purge plus stricte limitait tout l'historique système à ~3 jours.
 
 log "Total libéré: ~${FREED}M"
