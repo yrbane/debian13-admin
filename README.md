@@ -13,7 +13,7 @@
 ![Bash](https://img.shields.io/badge/Pure_Bash-100%25-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
 ![Debian](https://img.shields.io/badge/Debian_13-Trixie-A81D33?style=for-the-badge&logo=debian&logoColor=white)
 ![OVH](https://img.shields.io/badge/OVH-API_DNS-000E9C?style=for-the-badge&logo=ovh&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-465_passing-00C853?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-470_passing-00C853?style=for-the-badge)
 
 <br>
 
@@ -377,11 +377,11 @@ sudo ./debian13-server.sh --audit-html /tmp/rapport.html
 
 ## ✅ Tests
 
-![bats-core](https://img.shields.io/badge/bats--core-465_tests-00C853?style=for-the-badge)
-![fichiers](https://img.shields.io/badge/fichiers-43-2196F3?style=flat-square)
+![bats-core](https://img.shields.io/badge/bats--core-470_tests-00C853?style=for-the-badge)
+![fichiers](https://img.shields.io/badge/fichiers-44-2196F3?style=flat-square)
 
 ```bash
-make test           # 465 tests bats-core
+make test           # 470 tests bats-core
 make lint           # shellcheck
 make check-syntax   # bash -n sur tout
 make docker-test    # tests isoles dans Docker
@@ -509,7 +509,7 @@ debian13-server.sh              ← Point d'entree unique
 │   └── hooks.sh                Plugins (hooks.d/)
 │
 ├── templates/                  VHosts, parking (CSS + geo3d.js), erreurs, cron
-├── tests/                      43 fichiers — 465 tests bats
+├── tests/                      44 fichiers — 470 tests bats
 ├── hooks.d/                    Scripts hook
 ├── domains.conf                Registre domaines
 ├── .install-progress            Checkpoint reprise (auto-genere, auto-supprime)

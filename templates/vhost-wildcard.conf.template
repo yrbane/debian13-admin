@@ -27,6 +27,9 @@
 
     # --- Block bad user-agents ---
     RewriteEngine On
+    # /errorpages/ exempté : sinon la redirection interne vers ErrorDocument 403
+    # est elle-même interdite et Apache boucle (AH00124, 500 au lieu de 403)
+    RewriteCond %{REQUEST_URI} !^/errorpages/
     RewriteCond %{HTTP_USER_AGENT} (nikto|sqlmap|nmap|masscan|zgrab|census|shodan|curl/|wget/|python-requests|go-http|libwww|scanner|exploit|vulnerability|attack) [NC]
     RewriteRule .* - [F,L]
 

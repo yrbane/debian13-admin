@@ -2,7 +2,7 @@
 require_once __DIR__ . '/trusted-ips.php';
 
 // Récupérer le code d'erreur depuis l'URL ou la variable d'environnement
-$error_code = $_GET['code'] ?? $_SERVER['REDIRECT_STATUS'] ?? 500;
+$error_code = $_GET['code'] ?? $_SERVER['REDIRECT_STATUS'] ?? 404;
 $error_code = (int) $error_code;
 
 // Messages d'erreur

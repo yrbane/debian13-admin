@@ -1,0 +1,11 @@
+# Changelog
+
+Toutes les évolutions notables du projet sont consignées ici. Le projet suit [SemVer](https://semver.org/lang/fr/).
+
+## 1.2.4 — 2026-12-07 · « Les bots bloqués ne font plus boucler Apache »
+
+- **Correctif — boucle de redirections internes (AH00124)** : la règle de blocage des mauvais user-agents (`RewriteRule .* - [F,L]`) s'appliquait aussi à la redirection interne vers `ErrorDocument 403 /errorpages/error.php`. Chaque bot bloqué provoquait donc dix redirections internes, une erreur `AH00124` dans le journal et une réponse journalisée en 500 au lieu de 403. Les templates `vhost-https.conf.template` et `vhost-wildcard.conf.template` exemptent désormais `/errorpages/` (`RewriteCond %{REQUEST_URI} !^/errorpages/`) : les bots reçoivent toujours une 403, servie par la page d'erreur.
+- **Correctif — page d'erreur appelée directement** : sans `REDIRECT_STATUS` (accès direct à `/errorpages/error.php`), les pages `error-page-webgl.php` et `error-page.php` répondaient 500, ce qui polluait les journaux et déclenchait une notification « erreur 500 » à l'administrateur. Le code par défaut est maintenant 404.
+- **Tests** : nouveau fichier `tests/templates.bats` (5 tests) qui vérifie l'exemption `/errorpages/` dans tout template bloquant des user-agents et le code par défaut des pages d'erreur.
+- **Mise à jour d'un serveur existant** : les vhosts déjà générés ne sont pas réécrits. Ajouter à la main la ligne `RewriteCond %{REQUEST_URI} !^/errorpages/` juste avant `RewriteCond %{HTTP_USER_AGENT} …` dans chaque vhost, puis `apachectl configtest && systemctl reload apache2`. Pour un vhost entièrement en reverse proxy (`ProxyPass /`), ajouter aussi `ProxyPass /errorpages/ !` avant celui-ci.
+- **Versionnage** : création de ce `CHANGELOG.md` ; `SCRIPT_VERSION` passe de 1.2.3 à 1.2.4.

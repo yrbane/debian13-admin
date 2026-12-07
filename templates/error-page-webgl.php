@@ -14,7 +14,7 @@ require_once __DIR__ . '/trusted-ips.php';
 require_once __DIR__ . '/error-notify.php';
 
 // Get error code — REDIRECT_STATUS is most reliable with Apache ErrorDocument
-$error_code = (int) ($_SERVER['REDIRECT_STATUS'] ?? $_GET['code'] ?? 500);
+$error_code = (int) ($_SERVER['REDIRECT_STATUS'] ?? $_GET['code'] ?? 404);
 
 // Comprehensive error messages (400-599)
 $errors = [
